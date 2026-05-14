@@ -1,0 +1,102 @@
+﻿@model ExamWeb_ThachHien.Models.DiaNhac
+
+<div class="container mt-4">
+
+    <h2 class="text-success mb-4">
+        THÊM ĐĨA NHẠC
+    </h2>
+
+    <form asp-action="Add" method="post">
+
+        <div class="mb-3">
+
+            <label class="form-label">
+                Tên đĩa
+            </label>
+
+            <input asp-for="TenDia"
+                   class="form-control" />
+
+            <span asp-validation-for="TenDia"
+                  class="text-danger"></span>
+
+        </div>
+
+        <div class="mb-3">
+
+            <label class="form-label">
+                Ca sĩ
+            </label>
+
+            <input asp-for="CaSi"
+                   class="form-control" />
+
+            <span asp-validation-for="CaSi"
+                  class="text-danger"></span>
+
+        </div>
+
+        <div class="mb-3">
+
+            <label class="form-label">
+                Giá bán
+            </label>
+
+            <input asp-for="GiaBan"
+                   class="form-control" />
+
+            <span asp-validation-for="GiaBan"
+                  class="text-danger"></span>
+
+        </div>
+
+        <div class="mb-3">
+
+            <label class="form-label">
+                Số lượng
+            </label>
+
+            <input asp-for="SoLuong"
+                   class="form-control" />
+
+            <span asp-validation-for="SoLuong"
+                  class="text-danger"></span>
+
+        </div>
+
+        <div class="form-check mb-3">
+
+            <input asp-for="TrongNuoc"
+                   class="form-check-input" />
+
+            <label class="form-check-label">
+
+                Trong nước
+
+            </label>
+
+        </div>
+
+        <button type="submit"
+                class="btn btn-primary">
+
+            Lưu
+
+        </button>
+
+        <a asp-action="Index"
+           class="btn btn-secondary">
+
+            Quay lại
+
+        </a>
+
+    </form>
+
+</div>
+
+@section Scripts {
+    @{
+        await Html.RenderPartialAsync("_ValidationScriptsPartial");
+    }
+}
