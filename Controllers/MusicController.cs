@@ -78,15 +78,13 @@ namespace ExamWeb_ThachHien.Controllers
         public IActionResult Delete(int id)
         {
             var d = _context.DiaNhacs.Find(id);
-
-            if (d != null)
+            if (d == null)
             {
-                _context.DiaNhacs.Remove(d);
-                _context.SaveChanges();
-
-                TempData["msg"] = "Xóa thành công";
+                return NotFound();
             }
-
+            _context.DiaNhacs.Remove(d);
+            _context.SaveChanges();
+            TempData["msg"] = "Xóa thành công";
             return RedirectToAction("Index");
         }
     }

@@ -1,116 +1,108 @@
 ﻿@model ExamWeb_ThachHien.Models.DiaNhac
 
-<div class="container mt-4">
-
-    <div class="card shadow">
-
-        <div class="card-header bg-warning text-dark">
-
-            <h3 class="mb-0">
-                CẬP NHẬT ĐĨA NHẠC
-            </h3>
-
-        </div>
-
-        <div class="card-body">
-
-            <form asp-action="Update" method="post">
-
-                <input asp-for="MaDia" type="hidden" />
-
-                <div class="mb-3">
-
-                    <label class="form-label">
-                        Tên đĩa
-                    </label>
-
-                    <input asp-for="TenDia"
-                           class="form-control" />
-
-                    <span asp-validation-for="TenDia"
-                          class="text-danger"></span>
-
-                </div>
-
-                <div class="mb-3">
-
-                    <label class="form-label">
-                        Ca sĩ
-                    </label>
-
-                    <input asp-for="CaSi"
-                           class="form-control" />
-
-                    <span asp-validation-for="CaSi"
-                          class="text-danger"></span>
-
-                </div>
-
-                <div class="mb-3">
-
-                    <label class="form-label">
-                        Giá bán
-                    </label>
-
-                    <input asp-for="GiaBan"
-                           class="form-control" />
-
-                    <span asp-validation-for="GiaBan"
-                          class="text-danger"></span>
-
-                </div>
-
-                <div class="mb-3">
-
-                    <label class="form-label">
-                        Số lượng
-                    </label>
-
-                    <input asp-for="SoLuong"
-                           class="form-control" />
-
-                    <span asp-validation-for="SoLuong"
-                          class="text-danger"></span>
-
-                </div>
-
-                <div class="form-check mb-4">
-
-                    <input asp-for="TrongNuoc"
-                           class="form-check-input" />
-
-                    <label class="form-check-label">
-
-                        Trong nước
-
-                    </label>
-
-                </div>
-
-                <button type="submit"
-                        class="btn btn-warning">
-
-                    Cập nhật
-
-                </button>
-
-                <a asp-action="Index"
-                   class="btn btn-secondary">
-
-                    Quay lại
-
-                </a>
-
-            </form>
-
-        </div>
-
-    </div>
-
-</div>
-
-@section Scripts {
-    @{
-        await Html.RenderPartialAsync("_ValidationScriptsPartial");
-    }
+@{
+    ViewData["Title"] = "Cập nhật sản phẩm";
 }
+
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>@ViewData["Title"]</title>
+    <!-- Tailwind CSS v3 CDN -->
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <style data-purpose="custom-shadows">
+        /* Subtle border and shadow to match the UI feel of the reference image */
+        .form-container {
+            box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+        }
+    </style>
+</head>
+<body class="bg-gray-50 flex justify-center items-start pt-12 min-h-screen">
+    <!-- BEGIN: UpdateFormCard -->
+    <main class="w-full max-w-xl bg-white p-8 border border-gray-200 rounded-sm form-container" data-purpose="update-product-form">
+        <!-- BEGIN: FormHeader -->
+        <header class="mb-6 border-b border-gray-100 pb-4">
+            <h1 class="text-3xl font-semibold text-gray-800">Cập nhật</h1>
+        </header>
+        <!-- END: FormHeader -->
+
+        <form asp-action="Update" method="POST" class="space-y-4">
+            <!-- Hidden ID field -->
+            <input type="hidden" asp-for="MaDia" />
+
+            <div asp-validation-summary="ModelOnly" class="text-sm text-red-600"></div>
+
+            <!-- BEGIN: FieldTitle (Tựa đề) -->
+            <div class="flex flex-col space-y-1.5">
+                <label class="text-gray-700 text-sm font-medium" asp-for="TenDia">Tựa đề</label>
+                <input class="w-full px-3 py-2 border border-gray-300 rounded focus:ring-1 focus:ring-blue-500 focus:border-blue-500 outline-none text-gray-600"
+                       asp-for="TenDia" />
+                <span asp-validation-for="TenDia" class="text-xs text-red-500"></span>
+            </div>
+
+            <!-- BEGIN: FieldArtist (Nghệ sĩ) -->
+            <div class="flex flex-col space-y-1.5">
+                <label class="text-gray-700 text-sm font-medium" asp-for="CaSi">Nghệ sĩ</label>
+                <input class="w-full px-3 py-2 border border-gray-300 rounded focus:ring-1 focus:ring-blue-500 focus:border-blue-500 outline-none text-gray-600"
+                       asp-for="CaSi" />
+                <span asp-validation-for="CaSi" class="text-xs text-red-500"></span>
+            </div>
+
+            <!-- BEGIN: FieldGenre (Thể loại) -->
+            <div class="flex flex-col space-y-1.5">
+                <span class="text-gray-700 text-sm font-medium">Thể loại</span>
+                <div class="flex items-center space-x-6 pt-1">
+                    <label class="inline-flex items-center cursor-pointer">
+                        <input class="w-4 h-4 text-blue-600 border-gray-300 focus:ring-blue-500"
+                               type="radio" asp-for="TrongNuoc" value="true" />
+                        <span class="ml-2 text-sm text-gray-700">Trong nước</span>
+                    </label>
+                    <label class="inline-flex items-center cursor-pointer">
+                        <input class="w-4 h-4 text-blue-600 border-gray-300 focus:ring-blue-500"
+                               type="radio" asp-for="TrongNuoc" value="false" />
+                        <span class="ml-2 text-sm text-gray-700">Ngoài nước</span>
+                    </label>
+                </div>
+                <span asp-validation-for="TrongNuoc" class="text-xs text-red-500"></span>
+            </div>
+
+            <!-- BEGIN: FieldQuantity (Số lượng) -->
+            <div class="flex flex-col space-y-1.5">
+                <label class="text-gray-700 text-sm font-medium" asp-for="SoLuong">Số lượng</label>
+                <input class="w-full px-3 py-2 border border-gray-300 rounded focus:ring-1 focus:ring-blue-500 focus:border-blue-500 outline-none text-gray-600"
+                       asp-for="SoLuong" type="number" />
+                <span asp-validation-for="SoLuong" class="text-xs text-red-500"></span>
+            </div>
+
+            <!-- BEGIN: FieldPrice (Giá bán) -->
+            <div class="flex flex-col space-y-1.5">
+                <label class="text-gray-700 text-sm font-medium" asp-for="GiaBan">Giá bán</label>
+                <input class="w-full px-3 py-2 border border-gray-300 rounded focus:ring-1 focus:ring-blue-500 focus:border-blue-500 outline-none text-gray-600"
+                       asp-for="GiaBan" />
+                <span asp-validation-for="GiaBan" class="text-xs text-red-500"></span>
+            </div>
+
+            <!-- BEGIN: ActionButtons -->
+            <div class="flex items-center space-x-2 pt-4">
+                <button class="px-5 py-2.5 bg-[#1d70b8] text-white rounded text-sm font-medium hover:bg-blue-700 transition-colors"
+                        type="submit">
+                    Update
+                </button>
+                <a class="px-5 py-2.5 bg-[#6c757d] text-white rounded text-sm font-medium hover:bg-gray-600 transition-colors inline-block"
+                   asp-action="Index">
+                    Back to List
+                </a>
+            </div>
+            <!-- END: ActionButtons -->
+        </form>
+    </main>
+    <!-- END: UpdateFormCard -->
+    @section Scripts {
+        @{
+            await Html.RenderPartialAsync("_ValidationScriptsPartial");
+        }
+    }
+</body>
+</html>
